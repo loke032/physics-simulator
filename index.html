@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>physics-simulator</title>
+    <script type="module" crossorigin src="/assets/index-C0gNK0nt.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CBdAtZON.css">
+  </head>
+  <body>
+    <div id="app">
+      <div id="ui">
+
+        <h1>Physics Simulator</h1>
+
+        <!-- WORLD -->
+        <section class="panel">
+
+            <h2>World</h2>
+
+            <label for="planet">Planet</label>
+            <select id="planet">
+                <option value="custom">Custom</option>
+                <option value="earth" selected>Earth</option>
+                <option value="moon">Moon</option>
+                <option value="mars">Mars</option>
+                <option value="jupiter">Jupiter</option>
+                <option value="space">Space</option>
+            </select>
+
+            <label for="gravity">Gravity (m/s²)</label>
+            <input id="gravity" type="number" step="0.1" value="9.81">
+
+            <label for="airDensity">
+                Air Density (kg/m³)
+            </label>
+
+            <input 
+                id="airDensity"
+                type="number"
+                step="0.01"
+                value="1.225">
+
+            <label for="windX">Wind X (m/s)</label>
+            <input id="windX" type="range" min="-20" max="20" value="0">
+
+            <label for="windY">Wind Y (m/s)</label>
+            <input id="windY" type="range" min="-20" max="20" value="0">
+
+            <label for="floor">Floor Material</label>
+            <select id="floor">
+                <option value="custom">Custom</option>
+                <option value="concrete" selected>Concrete</option>
+                <option value="wood">Wood</option>
+                <option value="ice">Ice</option>
+                <option value="rubber">Rubber</option>
+                <option value="sand">Sand</option>
+            </select>
+
+            <label for="floorFriction">
+                Floor Friction
+            </label>
+
+            <input 
+                id="floorFriction"
+                type="number"
+                value="0.8"
+                step="0.05"
+                min="0"
+                max="1">
+
+        </section>
+
+        <!-- BALL -->
+        <section class="panel">
+
+            <h2>Add Ball</h2>
+
+            <label for="material">Material</label>
+            <select id="material">
+                <option value="custom">Custom</option>
+                <option value="rubber">Rubber</option>
+                <option value="steel">Steel</option>
+                <option value="wood">Wood</option>
+            </select>
+
+            <label for="radius">Radius (m)</label>
+            <input id="radius" type="number" value="0.20" step="0.05">
+
+            <label for="mass">Mass (kg)</label>
+            <input id="mass" type="number" value="1.0" step="0.1">
+
+            <label for="elasticity">Elasticity</label>
+            <input id="elasticity" type="number" value="0.80" min="0" max="1" step="0.05">
+
+            <label for="friction">Friction</label>
+            <input id="friction" type="number" value="0.80" min="0" max="1" step="0.05">
+
+            <button id="addBall">
+                Add Ball
+            </button>
+
+        </section>
+
+        <section class="panel">
+
+            <h2>Selected Ball</h2>
+
+            <label>Radius (m)</label>
+            <input id="selectedRadius" type="number" step="0.05">
+
+            <label>Mass (kg)</label>
+            <input id="selectedMass" type="number" step="0.01">
+
+            <label>Elasticity</label>
+            <input id="selectedElasticity" type="number" min="0" max="1" step="0.05">
+
+            <label>Friction</label>
+            <input id="selectedFriction" type="number" min="0" max="1" step="0.05">
+
+            <p id="velocityDisplay">
+            Velocity: 0 m/s
+            </p>
+
+            <hr>
+
+            <label>Push Force (N)</label>
+            <input id="pushForce" type="number" value="500" step="50">
+
+        </section>
+
+        <button id="pause">
+            Pause
+        </button>
+
+        <button id="reset">
+            Reset Balls
+        </button>
+
+        <button id="resetWorld">
+            Clear Selection
+        </button>
+
+        <section class="help">
+
+            <h2>Controls</h2>
+
+            <p>
+                Click a ball to select it.
+            </p>
+
+            <p>
+                Use the arrow keys to apply force to the selected ball.
+            </p>
+
+            <p>
+                Use the mouse to place new balls after pressing "Add Ball".
+            </p>
+
+            <p>
+                Press R or the reset balls button to reset the balls position.
+            </p>
+
+            <p>
+                Change world settings or materials to experiment with different physics.
+            </p>
+
+        </section>
+
+
+        <footer>
+            Created by Loke Biteus
+        </footer>
+
+</div>
+
+      <canvas id="canvas"></canvas>
+    </div>
+    
+
+  </body>
+</html>
